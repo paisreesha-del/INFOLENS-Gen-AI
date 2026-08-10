@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InfoLens — AI Fake News Detector</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <div class="app">
+
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <aside class="sidebar">
+
+
+            <!-- BRAND -->
+
+            <div class="brand">
+
+                <div class="brand-logo">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h1>InfoLens</h1>
+
+                    <p>AI News Intelligence</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEW ANALYSIS -->
+
+            <button class="new-analysis" onclick="newAnalysis()">
+
+                <i class="fa-solid fa-plus"></i>
+
+                New Analysis
+
+            </button>
+
+
+            <!-- MENU -->
+
+            <div class="menu-title">
+                MENU
+            </div>
+
+
+            <button class="menu-item active" id="detectorMenu" onclick="showDetector()">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <span>Fake News Detector</span>
+
+            </button>
+
+
+            <button class="menu-item" onclick="showHistory()">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <span>Analysis History</span>
+
+            </button>
+
+
+            <button class="menu-item" onclick="showAbout()">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <span>About InfoLens</span>
+
+            </button>
+
+
+            <div class="sidebar-divider"></div>
+
+
+            <!-- FEATURES -->
+
+            <div class="menu-title">
+                FEATURES
+            </div>
+
+
+            <!-- AI ANALYSIS -->
+
+            <button class="feature feature-button" onclick="showDetector()" type="button">
+
+                <div class="feature-icon green">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                </div>
+
+
+                <div class="feature-text">
+
+                    <strong>
+                        AI-Powered Analysis
+                    </strong>
+
+                    <p>
+                        Evaluates information credibility
+                    </p>
+
+                </div>
+
+            </button>
+
+
+            <!-- MULTIPLE INDICATORS -->
+
+            <button class="feature feature-button" onclick="showIndicators()" type="button">
+
+                <div class="feature-icon orange">
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                </div>
+
+
+                <div class="feature-text">
+
+                    <strong>
+                        Multiple Indicators
+                    </strong>
+
+                    <p>
+                        Checks credibility signals
+                    </p>
+
+                </div>
+
+            </button>
+
+
+            <!-- PRIVACY -->
+
+            <button class="feature feature-button" onclick="showPrivacy()" type="button">
+
+                <div class="feature-icon yellow">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                </div>
+
+
+                <div class="feature-text">
+
+                    <strong>
+                        Privacy Focused
+                    </strong>
+
+                    <p>
+                        Your input stays private
+                    </p>
+
+                </div>
+
+            </button>
+
+
+            <!-- THINK BEFORE SHARE -->
+
+            <button class="think-box think-button" onclick="showThinkTips()" type="button">
+
+                <i class="fa-solid fa-star"></i>
+
+
+                <div>
+
+                    <strong>
+                        Think Before You Share
+                    </strong>
+
+                    <p>
+                        Verify information before sharing it online.
+                    </p>
+
+                </div>
+
+            </button>
+
+
+            <!-- FOOTER -->
+
+            <div class="sidebar-footer">
+
+                <p>
+                    © 2026 InfoLens
+                </p>
+
+                <span>
+                    AI-powered information analysis
+                </span>
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+        <main class="main">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+
+                <div class="mobile-brand">
+
+                    <div class="mobile-logo">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+                    <strong>
+                        InfoLens
+                    </strong>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+
+                    <div class="online">
+
+                        <span></span>
+
+                        AI Status:
+
+                        <strong>
+                            Online
+                        </strong>
+
+                    </div>
+
+
+                    <button class="top-icon" onclick="toggleTheme()" title="Toggle theme">
+
+                        <i class="fa-solid fa-moon"></i>
+
+                    </button>
+
+
+                    <button class="clear-btn" onclick="clearChat()">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Clear Chat
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- CHAT AREA -->
+
+            <section class="chat-area" id="chatArea">
+
+
+                <!-- WELCOME -->
+
+                <div class="welcome" id="welcome">
+
+
+                    <div class="welcome-icon">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+
+                    <div class="badge">
+
+                        <i class="fa-solid fa-sparkles"></i>
+
+                        AI-POWERED FACT CHECKING
+
+                    </div>
+
+
+                    <h2>
+
+                        Don't just read it.
+
+                        <span>
+                            Verify it.
+                        </span>
+
+                    </h2>
+
+
+                    <p>
+
+                        InfoLens uses AI to analyze news claims,
+                        identify misinformation warning signs,
+                        and help you think critically before
+                        sharing information.
+
+                    </p>
+
+
+                    <!-- EXAMPLES -->
+
+                    <div class="examples">
+
+
+                        <button class="example-card" onclick="useExample(0)">
+
+                            <div class="example-icon blue">
+
+                                <i class="fa-solid fa-mug-hot"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Analyze a claim
+                                </strong>
+
+                                <p>
+                                    Check whether a claim appears credible.
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-arrow-right arrow"></i>
+
+                        </button>
+
+
+                        <button class="example-card" onclick="useExample(1)">
+
+                            <div class="example-icon purple">
+
+                                <i class="fa-solid fa-graduation-cap"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Check viral news
+                                </strong>
+
+                                <p>
+                                    Analyze a trending claim.
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-arrow-right arrow"></i>
+
+                        </button>
+
+
+                        <button class="example-card" onclick="useExample(2)">
+
+                            <div class="example-icon orange">
+
+                                <i class="fa-solid fa-flask"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Test suspicious news
+                                </strong>
+
+                                <p>
+                                    Find possible warning signs.
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-arrow-right arrow"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- MESSAGES -->
+
+                <div id="messages"></div>
+
+
+            </section>
+
+
+
+            <!-- INPUT -->
+
+            <section class="input-section">
+
+
+                <div class="input-box">
+
+
+                    <textarea id="messageInput" placeholder="Paste a headline, claim, or news article here..."
+                        maxlength="15000" oninput="updateCounter()" onkeydown="handleKey(event)"></textarea>
+
+
+                    <div class="input-bottom">
+
+
+                        <div class="input-info">
+
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                            AI analysis of your information
+
+                        </div>
+
+
+                        <div class="input-actions">
+
+
+                            <span id="counter">
+                                0 / 15000
+                            </span>
+
+
+                            <button class="send-button" id="sendButton" onclick="analyzeNews()" title="Analyze">
+
+                                <i class="fa-solid fa-paper-plane"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="disclaimer">
+
+                    InfoLens provides an AI-based assessment,
+                    not a definitive determination of truth.
+                    Always verify important information with
+                    reliable sources.
+
+                </p>
+
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+     LOADING
+====================================================== -->
+
+    <div class="loading" id="loading">
+
+        <div class="loading-card">
+
+            <div class="loader">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <h3>
+                Analyzing information...
+            </h3>
+
+
+            <p>
+
+                InfoLens is checking the claim,
+                credibility signals and warning signs.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+     HISTORY MODAL
+====================================================== -->
+
+    <div class="modal" id="historyModal">
+
+        <div class="modal-card">
+
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h3>
+                        Analysis History
+                    </h3>
+
+                    <p>
+                        Your recent analyses
+                    </p>
+
+                </div>
+
+
+                <div class="modal-header-actions">
+
+                    <button class="modal-clear" onclick="clearHistory()" title="Clear history">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+
+                    <button onclick="closeHistory()" title="Close">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div id="historyList" class="history-list"></div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+     ABOUT MODAL
+====================================================== -->
+
+    <div class="modal" id="aboutModal">
+
+        <div class="modal-card about-card">
+
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h3>
+                        About InfoLens
+                    </h3>
+
+                    <p>
+                        AI-powered misinformation analysis
+                    </p>
+
+                </div>
+
+
+                <button onclick="closeAbout()">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="about-content">
+
+
+                <div class="about-logo">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <h2>
+                    InfoLens
+                </h2>
+
+
+                <p>
+
+                    InfoLens is an AI-assisted information
+                    analysis application designed to help
+                    users investigate news claims and identify
+                    possible misinformation.
+
+                </p>
+
+
+                <div class="about-feature">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                    <div>
+
+                        <strong>
+                            AI-Powered Analysis
+                        </strong>
+
+                        <span>
+                            Examines claims and credibility signals.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-feature">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    <div>
+
+                        <strong>
+                            Warning Signs
+                        </strong>
+
+                        <span>
+                            Highlights possible misinformation indicators.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-feature">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    <div>
+
+                        <strong>
+                            Verification Guidance
+                        </strong>
+
+                        <span>
+                            Provides practical verification steps.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-feature">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    <div>
+
+                        <strong>
+                            Analysis History
+                        </strong>
+
+                        <span>
+                            Stores your previous analyses locally.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span>
+
+                        InfoLens is an AI-assisted assessment
+                        tool and should not be treated as a
+                        definitive fact-checking authority.
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+</body>
+
+</html>
